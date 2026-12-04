@@ -6,12 +6,12 @@ work in Claude, ChatGPT, Grok, Codex, Cursor and others.
 
 | Skill | Use it for |
 |---|---|
-| [scc-launch](skills/scc-launch/SKILL.md) | one brief → a full campaign: setup, research, ideas, scripts, 7-day plan |
+| [scc-launch](skills/scc-launch/SKILL.md) | one brief → a full campaign: setup, research, ideas, postbases, 7-day plan |
 | [scc-setup](skills/scc-setup/SKILL.md) | a messy brief → campaign profile and brand |
 | [scc-research](skills/scc-research/SKILL.md) | Virlo searches → favorites → patterns |
 | [scc-ideas](skills/scc-ideas/SKILL.md) | patterns → ranked post intents |
-| [scc-write](skills/scc-write/SKILL.md) | pattern + intent → script → post text |
-| [scc-test-plan](skills/scc-test-plan/SKILL.md) | scripts + intents → a 7- or 30-day plan built as a test |
+| [scc-write](skills/scc-write/SKILL.md) | pattern + intent → postbase → post text |
+| [scc-test-plan](skills/scc-test-plan/SKILL.md) | postbases + intents → a 7- or 30-day plan built as a test |
 | [scc-learn](skills/scc-learn/SKILL.md) | published results → conclusions → campaign learnings |
 
 They call the tools of the SCC MCP server, which has to be connected in the

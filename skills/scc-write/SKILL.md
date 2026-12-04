@@ -1,15 +1,15 @@
 ---
 name: "scc-write"
-description: "Write an SCC script and its post text from a pattern and an intent: keep fixed Virlo labels, pick open ones from evidence, 20 hooks → 1, voice and banned-phrase check, save via compose tools."
+description: "Write an SCC postbase and its post text from a pattern and an intent: keep fixed Virlo labels, pick open ones from evidence, 20 hooks → 1, voice and banned-phrase check, save via compose tools."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
-# SCC Write: pattern + intent → script → post text
+# SCC Write: pattern + intent → postbase → post text
 
-Begin your first reply in each run with `scc-write v1.0.1` on its own line, so the user can see which version of this skill ran.
+Begin your first reply in each run with `scc-write v1.0.2` on its own line, so the user can see which version of this skill ran.
 
-Use this when the user wants a script or a post written ("write the script for…", "make the post for intent X", "fill this plan entry"). You write; SCC stores. Every writing step goes the same way: call SCC's `*_prompt` tool, answer it yourself to its schema, then save with the tool it names and pass `written_by`.
+Use this when the user wants a postbase or a post written ("write the postbase for…", "make the post for intent X", "fill this plan entry"). You write; SCC stores. Every writing step goes the same way: call SCC's `*_prompt` tool, answer it yourself to its schema, then save with the tool it names and pass `written_by`.
 
 ## 1. Inputs (free reads)
 
@@ -19,14 +19,14 @@ Use this when the user wants a script or a post written ("write the script for�
 - The intent: from `plan_get`, or from the user.
 - `compose_get_labels`: the only allowed label values.
 
-## 2. Create or open the script
+## 2. Create or open the postbase
 
-- New script: `compose_save_script` (campaign_id, kind fields, pattern_id, name). This copies the pattern's labels in as starting values.
-- Existing script: `compose_get_scripts` (script_id).
+- New postbase: `compose_save_postbase` (campaign_id, kind fields, pattern_id, name). This copies the pattern's labels in as starting values.
+- Existing postbase: `compose_get_postbase` (postbase_id).
 
 ## 3. Fill the steps in order
 
-For each step, call `compose_propose_prompt` (script_id, step), answer it, and save with `compose_save_step`. The order is: **intention → direction → beats → look → media → hashtags**.
+For each step, call `compose_propose_prompt` (postbase_id, step), answer it, and save with `compose_save_step`. The order is: **intention → direction → beats → look → media → hashtags**.
 
 **intention**
 - Take subject, must_include and dont_mention from the intent.
@@ -61,11 +61,11 @@ For each step, call `compose_propose_prompt` (script_id, step), answer it, and s
 
 ## 4. Post text
 
-1. `compose_text_prompt` (script_id): one take, one variant per post.
+1. `compose_text_prompt` (postbase_id): one take, one variant per post.
 2. Write that take. If the `trigger-posts` skill is available and the user wants it, use it for the caption.
 3. Save with `compose_save_takes`.
 
-For a plan entry instead of a script: `plan_text_prompt` (plan_id, entry_id) → write → `plan_save_takes`.
+For a plan entry instead of a postbase: `plan_text_prompt` (plan_id, entry_id) → write → `plan_save_takes`.
 
 ## 5. Check before every save
 
@@ -78,7 +78,7 @@ For a plan entry instead of a script: `plan_text_prompt` (plan_id, entry_id) →
 
 ## 6. Report (short)
 
-Script id and name · the chosen hook and the runner-up · which labels were fixed by the pattern and which you chose (with the reason for each) · the two takes in one line each. Stop there: images (`compose_image`) and scheduling only when the user asks, and name the image cost first.
+Postbase id and name · the chosen hook and the runner-up · which labels were fixed by the pattern and which you chose (with the reason for each) · the two takes in one line each. Stop there: images (`compose_image`) and scheduling only when the user asks, and name the image cost first.
 
 ## Rules
 

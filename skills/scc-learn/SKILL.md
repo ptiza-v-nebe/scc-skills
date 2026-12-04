@@ -2,20 +2,20 @@
 name: "scc-learn"
 description: "Review published SCC posts: compare results by virality and engagement against each post's shape, say what can and cannot be concluded, approve learnings as campaign hints."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # SCC Learn: results → conclusions → learnings
 
-Begin your first reply in each run with `scc-learn v1.0.0` on its own line, so the user can see which version of this skill ran.
+Begin your first reply in each run with `scc-learn v1.0.1` on its own line, so the user can see which version of this skill ran.
 
-Use this when the user asks how posts did ("how did last week go", "what worked", "review performance", "update learnings"). The output is a short diagnosis in chat and approved learnings saved to the campaign, which the writer then reads for later scripts.
+Use this when the user asks how posts did ("how did last week go", "what worked", "review performance", "update learnings"). The output is a short diagnosis in chat and approved learnings saved to the campaign, which the writer then reads for later postbases.
 
 ## 1. Gather (free reads)
 
 - `monitor_get_performance` (campaign_id): the publications, their metrics, and the learnings SCC proposes.
-- `schedule_get` (campaign_id): which publication came from which plan entry and script.
-- For each publication's script: `compose_get_scripts` (script_id). Note its shape key (hook_type × content_format), medium, pattern_id, CTA type and intent subject.
+- `schedule_get` (campaign_id): which publication came from which plan entry and postbase.
+- For each publication's postbase: `compose_get_postbase` (postbase_id). Note its shape key (hook_type × content_format), medium, pattern_id, CTA type and intent subject.
 - `campaigns_get`: the current learned_hints, so you don't approve duplicates.
 - If the numbers look stale (read more than 24 h ago and the post is under 7 days old), run `monitor_capture_metrics` (publication_id).
 
@@ -36,7 +36,7 @@ Group the publications and compare medians by:
 4. pillar (from the intent);
 5. CTA type, against the goal action rate.
 
-If the plan held a control (the same script with different intents), compare those posts first: that separates the effect of the shape from the effect of the topic.
+If the plan held a control (the same postbase with different intents), compare those posts first: that separates the effect of the shape from the effect of the topic.
 
 ## 4. Say what you can and can't conclude
 

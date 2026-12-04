@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "SCC Skills",
     "shortDescription": "Plan, research, write and review social content with Smart Content Companion",
-    "longDescription": "Workflows for the SCC MCP server: set up a campaign and brand, research what works in the niche with Virlo, turn patterns into ranked post ideas, write scripts and post text, build a 7- or 30-day test plan, and learn from published results.",
+    "longDescription": "Workflows for the SCC MCP server: set up a campaign and brand, research what works in the niche with Virlo, turn patterns into ranked post ideas, write postbases and post text, build a 7- or 30-day test plan, and learn from published results.",
     "developerName": "ptiza-v-nebe",
     "category": "Productivity",
     "capabilities": ["Interactive", "Read", "Write"],
